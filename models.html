@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Models — ORA Models</title>
+  <meta name="claude:search" content="Prototype website for a fashion model agency, in English and Greek. Visitors browse the roster by division (women, men, curvy, influencers), open model profiles with photo sliders and measurements, read job stories, and apply to become a model. Monochrome, editorial high-fashion look with large photography and serif type.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="models" data-nav-solid="true">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div id="siteHeader"></div>
+  <main id="main" class="roster">
+    <header class="roster__head">
+      <p class="eyebrow" data-i18n="roster.eyebrow">ORA Models — Roster</p>
+      <h1 class="section-title" id="divTitle">Models</h1>
+      <nav class="div-tabs" id="divTabs" aria-label="Divisions"></nav>
+    </header>
+    <div class="roster__tools">
+      <div class="city-filter" id="cityFilter" role="group" data-i18n-aria="roster.cityLabel"></div>
+      <span class="roster__count" id="rosterCount"></span>
+      <label class="roster__search"><span class="sr-only" data-i18n="roster.searchLabel">Search by name</span><input type="search" id="rosterSearch" data-i18n-placeholder="roster.search"></label>
+    </div>
+    <div class="roster__grid" id="rosterGrid"></div>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
