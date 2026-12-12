@@ -1,4 +1,4 @@
-/* ORA Models — shared behaviour + page renderers.
+/* IMM — Ionian Model Management — shared behaviour + page renderers.
    Every page has <div id="siteHeader"></div> and <div id="siteFooter"></div>;
    the header/footer are injected here so they're edited in one place.
    The page type comes from <body data-page="home|models|model|news">.
@@ -38,11 +38,11 @@
   if (header) {
     header.outerHTML = `
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="ORA Models">ORA<small>models</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
-        <a href="index.html#news">${esc(t("nav.news"))}</a>
-        <a href="index.html#join">${esc(t("nav.join"))}</a>
+        <a href="contact.html#apply">${esc(t("nav.join"))}</a>
+        <a href="contact.html">${esc(t("nav.contact"))}</a>
         <a href="${tel}" class="nav__cta" aria-label="${esc(t("nav.callAria"))}">${phoneIcon}<span>${esc(t("nav.call"))}</span></a>
         <div class="lang-mobile">${langSwitch}</div>
       </nav>
@@ -67,12 +67,12 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big">ORA</div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-white.png" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
         <div><p class="footer__h">${esc(t("footer.studio"))}</p><p>${esc(t("brand.address"))}</p><p>${esc(D.brand.instagram)}</p></div>
-        <div><p class="footer__h">&nbsp;</p><p>© ${new Date().getFullYear()} ORA Models.<br>${esc(t("footer.note"))}</p></div>
+        <div><p class="footer__h">&nbsp;</p><p>© ${new Date().getFullYear()} Ionian Model Management.<br>${esc(t("footer.note"))}</p></div>
       </div>
     </footer>`;
   }
@@ -82,6 +82,7 @@
   $$("[data-tel]").forEach((a) => { a.href = tel; a.textContent = D.brand.phone; });
   $$("[data-mail]").forEach((a) => { a.href = `mailto:${D.brand.email}`; a.textContent = D.brand.email; });
   if (page === "home") document.title = t("meta.home");
+  if (page === "contact") document.title = t("meta.contact");
 
   // Language switch
   $$("[data-lang]").forEach((b) => b.addEventListener("click", () => I.setLang(b.dataset.lang)));
@@ -163,6 +164,7 @@
   if (page === "models") renderModels();
   if (page === "model") renderModel();
   if (page === "news") renderNews();
+  if (page === "contact") setupForms();
 
   function renderHome() {
     $("#divisions").innerHTML = D.divisions.map((d) => {
@@ -174,46 +176,12 @@
       </a>`;
     }).join("");
 
-    $("#newFaces").innerHTML = D.models.filter((m) => m.isNew).concat(D.models.filter((m) => !m.isNew)).slice(0, 8).map(modelCard).join("");
-
-    $("#newsGrid").innerHTML = [...D.news].sort((a, b) => b.date.localeCompare(a.date)).map(newsCard).join("");
-
-    // Services with cursor-following image (desktop only via CSS)
-    const list = $("#servicesList"), preview = $("#servicePreview");
-    list.innerHTML = D.services.map((s, i) => `
-      <li class="service reveal" data-i="${i}">
-        <span class="service__n">${esc(s.n)}</span>
-        <span class="service__t">${esc(t(`services.${s.n}.title`))}</span>
-        <p class="service__d">${esc(t(`services.${s.n}.text`))}</p>
-      </li>`).join("");
-    if (!reduceMotion) {
-      const img = preview.querySelector("img");
-      D.services.forEach((s) => { new Image().src = s.img; });
-      list.addEventListener("mousemove", (e) => { preview.style.left = e.clientX + "px"; preview.style.top = e.clientY + "px"; });
-      $$(".service", list).forEach((li) => li.addEventListener("mouseenter", () => { img.src = D.services[li.dataset.i].img; preview.classList.add("is-on"); }));
-      list.addEventListener("mouseleave", () => preview.classList.remove("is-on"));
-      window.addEventListener("scroll", () => preview.classList.remove("is-on"), { passive: true });
-    }
-
-    // Manifesto parallax
-    const bg = $(".manifesto__bg");
-    if (bg && !reduceMotion) {
-      const sec = bg.parentElement;
-      const par = () => {
-        const r = sec.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        bg.style.transform = `translateY(${((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * -8}%)`;
-      };
-      window.addEventListener("scroll", par, { passive: true }); par();
-    }
-
-    setupForms();
   }
 
   function renderModels() {
     const current = D.divisions.some((d) => d.key === cat) ? cat : "women";
     const label = divLabel(current);
-    document.title = `${label} — ORA Models`;
+    document.title = `${label} — IMM`;
     $("#divTitle").textContent = label;
     $("#divTabs").innerHTML = D.divisions.map((d) =>
       `<a href="models.html?cat=${d.key}" class="${d.key === current ? "is-active" : ""}" ${d.key === current ? 'aria-current="page"' : ""}>${esc(divLabel(d.key))} <sup>${D.models.filter((m) => m.cat === d.key).length}</sup></a>`).join("");
@@ -243,7 +211,7 @@
   function renderModel() {
     const m = D.modelBySlug(qs("m")) || D.models[0];
     const first = m.name.split(" ")[0];
-    document.title = `${m.name} — ORA Models`;
+    document.title = `${m.name} — IMM`;
     const stats = m.cat === "influencers"
       ? [[t("p.followers"), m.followers], [t("p.niche"), v(m.niche)], [t("p.basedIn"), v(m.city)]]
       : [[t("p.height"), m.height], [t(m.cat === "men" ? "p.chest" : "p.bust"), m.bust ?? m.chest], [t("p.waist"), m.waist], [t("p.hips"), m.hips], [t("p.shoe"), m.shoe], [t("p.hair"), v(m.hair)], [t("p.eyes"), v(m.eyes)]]
@@ -313,7 +281,7 @@
     const n = sorted[idx], next = sorted[(idx + 1) % sorted.length];
     const m = D.modelBySlug(n.model);
     if (!m) { console.error("[ORA] news item has unknown model slug:", n.model); return; }
-    document.title = `${newsTitle(n)} — ORA Models`;
+    document.title = `${newsTitle(n)} — IMM`;
 
     $("#news").innerHTML = `
       <section class="story-hero">

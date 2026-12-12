@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   ORA Models — translations (EN / GR).
+   IMM — Ionian Model Management — translations (EN / GR).
    Language order: ?lang=el|en in the URL → saved choice (localStorage) → English.
    Static HTML uses data-i18n="key" (text) or data-i18n-html="key" (text with <em>/<br>),
    data-i18n-placeholder / data-i18n-aria for attributes. JS uses ORA_I18N.t("key", {vars}).
@@ -11,9 +11,9 @@
 
   const dict = {
     en: {
-      "meta.home": "ORA Models — Model & Talent Management",
+      "meta.home": "IMM — Ionian Model Management", "meta.contact": "Contact — IMM",
       "skip": "Skip to content",
-      "nav.news": "News", "nav.join": "Become a model", "nav.call": "Call us", "nav.callAria": "Call us to book a model",
+      "nav.news": "News", "nav.join": "Become a model", "nav.contact": "Contact", "hero.cta": "Discover", "nav.call": "Call us", "nav.callAria": "Call us to book a model",
       "nav.search": "Search models", "nav.menuOpen": "Open menu", "nav.menuClose": "Close menu",
       "nav.lang": "Language",
       "search.placeholder": "Search model…", "search.close": "Close search", "search.none": "No model found for “{q}”.",
@@ -31,7 +31,7 @@
       "faces.prev": "Previous models", "faces.next": "Next models", "faces.rail": "New faces, scroll horizontally",
       "news.eyebrow": "Latest work", "news.title": "News",
       "manifesto.quote": "“We don’t look for perfect.<br>We look for <em>unforgettable.</em>”",
-      "manifesto.cite": "— Founder, ORA Models",
+      "manifesto.cite": "— Founder, IMM",
       "services.eyebrow": "For brands", "services.title": "Services",
       "services.01.title": "Model Booking", "services.01.text": "Campaigns, e-commerce, lookbooks and editorials — Athens, Thessaloniki and abroad.",
       "services.02.title": "Runway & Shows", "services.02.text": "Full show casting, fittings and on-the-day model coordination.",
@@ -50,7 +50,7 @@
       "f.error": "Please fill in the required fields (*) with valid details.",
       "f.ok": "Thank you — we reply to every application within a week. (Prototype: not sent.)",
 
-      "roster.eyebrow": "ORA Models — Roster", "roster.all": "All", "roster.search": "Search by name…",
+      "roster.eyebrow": "IMM — Roster", "roster.all": "All", "roster.search": "Search by name…",
       "roster.searchLabel": "Search by name", "roster.cityLabel": "Filter by city",
       "roster.count1": "1 talent", "roster.countN": "{n} talents", "roster.empty": "No talents match your search.",
 
@@ -72,9 +72,9 @@
     },
 
     el: {
-      "meta.home": "ORA Models — Διαχείριση Μοντέλων & Ταλέντων",
+      "meta.home": "IMM — Ionian Model Management", "meta.contact": "Επικοινωνία — IMM",
       "skip": "Μετάβαση στο περιεχόμενο",
-      "nav.news": "Νέα", "nav.join": "Γίνε μοντέλο", "nav.call": "Καλέστε μας", "nav.callAria": "Καλέστε μας για κράτηση μοντέλου",
+      "nav.news": "Νέα", "nav.join": "Γίνε μοντέλο", "nav.contact": "Επικοινωνία", "hero.cta": "Ανακαλύψτε", "nav.call": "Καλέστε μας", "nav.callAria": "Καλέστε μας για κράτηση μοντέλου",
       "nav.search": "Αναζήτηση μοντέλων", "nav.menuOpen": "Άνοιγμα μενού", "nav.menuClose": "Κλείσιμο μενού",
       "nav.lang": "Γλώσσα",
       "search.placeholder": "Αναζήτηση μοντέλου…", "search.close": "Κλείσιμο αναζήτησης", "search.none": "Δεν βρέθηκε μοντέλο για «{q}».",
@@ -92,7 +92,7 @@
       "faces.prev": "Προηγούμενα μοντέλα", "faces.next": "Επόμενα μοντέλα", "faces.rail": "Νέα πρόσωπα, οριζόντια κύλιση",
       "news.eyebrow": "Πρόσφατες δουλειές", "news.title": "Νέα",
       "manifesto.quote": "«Δεν ψάχνουμε το τέλειο.<br>Ψάχνουμε το <em>αξέχαστο.</em>»",
-      "manifesto.cite": "— ORA Models",
+      "manifesto.cite": "— IMM",
       "services.eyebrow": "Για brands", "services.title": "Υπηρεσίες",
       "services.01.title": "Κρατήσεις μοντέλων", "services.01.text": "Καμπάνιες, e-commerce, lookbooks και editorials — σε Αθήνα, Θεσσαλονίκη και εξωτερικό.",
       "services.02.title": "Επιδείξεις & Shows", "services.02.text": "Πλήρες casting για επιδείξεις, πρόβες και συντονισμός των μοντέλων την ημέρα του show.",
@@ -111,7 +111,7 @@
       "f.error": "Συμπληρώστε τα υποχρεωτικά πεδία (*) με έγκυρα στοιχεία.",
       "f.ok": "Ευχαριστούμε — απαντάμε σε κάθε αίτηση μέσα σε μία εβδομάδα. (Πρότυπο: δεν στάλθηκε.)",
 
-      "roster.eyebrow": "ORA Models — Ρόστερ", "roster.all": "Όλες", "roster.search": "Αναζήτηση με όνομα…",
+      "roster.eyebrow": "IMM — Ρόστερ", "roster.all": "Όλες", "roster.search": "Αναζήτηση με όνομα…",
       "roster.searchLabel": "Αναζήτηση με όνομα", "roster.cityLabel": "Φίλτρο ανά πόλη",
       "roster.count1": "1 ταλέντο", "roster.countN": "{n} ταλέντα", "roster.empty": "Κανένα αποτέλεσμα για την αναζήτησή σας.",
 

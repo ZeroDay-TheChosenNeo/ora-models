@@ -488,3 +488,71 @@ html[lang="el"] .apply__title, html[lang="el"] .phone-block__number { font-weigh
 @media (max-width: 900px) {
   .call-fab { background: var(--ink); color: var(--bg); border: 1px solid rgba(246,244,240,0.5); font-size: 11px; letter-spacing: 0.22em; padding: 15px 20px; box-shadow: none; }
 }
+
+/* =====================================================================
+   IMM BRAND (v7) — Ionian Model Management: navy from the logo (#081b43)
+   on white, black-and-white photography, minimal home (hero + Women/Men).
+   Overrides everything above; delete this block to go back to v6.
+   ===================================================================== */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f3f4f7;
+  --ink: #081b43;              /* logo navy */
+  --ink-2: #5d6680;
+  --line: rgba(8, 27, 67, 0.14);
+  --accent: #081b43;
+  --muted-light: rgba(255, 255, 255, 0.62);
+}
+body { background: var(--bg); color: var(--ink); }
+::selection { background: var(--ink); color: #fff; }
+
+/* Header: always white, logo image on the left */
+.nav, .nav.is-solid { background: rgba(255,255,255,0.96); color: var(--ink); border-bottom: 1px solid var(--line); padding-block: 16px; backdrop-filter: blur(8px); }
+.logo { flex-direction: row; align-items: center; gap: 14px; }
+.logo img { height: 30px; width: auto; display: block; }
+.logo small { margin: 0; font-size: 8.5px; letter-spacing: 0.42em; color: var(--ink); max-width: 13em; line-height: 1.6; padding-left: 14px; border-left: 1px solid var(--line); }
+.nav__links a[aria-current="page"] { border-bottom: 1px solid currentColor; }
+
+/* Photography in black and white everywhere it frames the brand */
+.hero__media img, .division img, .division:hover img { filter: grayscale(1); }
+.division:hover img { transform: scale(1.03); }
+
+/* Minimal hero: one image, the white logo, one quiet link */
+.hero--min { height: calc(100svh - 64px); min-height: 520px; margin-top: 64px; }
+.hero--min .hero__media img { animation: none; transform: none; object-position: center 28%; }
+.hero--min .hero__media::after { background: linear-gradient(180deg, rgba(8,27,67,0.10) 0%, rgba(8,27,67,0.25) 55%, rgba(8,27,67,0.55) 100%); }
+.hero__brand { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 0 var(--pad); text-align: center; }
+.hero__brand img { width: min(420px, 72vw); height: auto; opacity: 0; animation: fadeIn 1.6s 0.2s var(--ease) forwards; }
+.hero__more { color: #fff; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.6); transition: border-color 0.3s; }
+.hero__more:hover { border-color: #fff; }
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* Women / Men: two large tiles, centred labels with a hairline under them */
+.divisions--two { grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: var(--bg); }
+.divisions--two .division { aspect-ratio: 4 / 5; align-items: center; justify-content: center; text-align: center; }
+.divisions--two .division::after { background: rgba(8,27,67,0.18); }
+.divisions--two .division__label { font-family: var(--sans); font-size: clamp(14px, 1.4vw, 18px); letter-spacing: 0.5em; text-transform: uppercase; padding: 0 0 14px 0.5em; border-bottom: 1px solid rgba(255,255,255,0.8); }
+.divisions--two .division__count { display: none; }
+
+/* Footer: navy band with the white logo */
+.footer { background: var(--ink); color: rgba(255,255,255,0.7); }
+.footer__big { font-size: 0; line-height: 0; border-top: 0; padding-top: 72px; }
+.footer__big img { width: min(300px, 60vw); height: auto; }
+.footer a:hover { color: #fff; }
+.footer__h { color: rgba(255,255,255,0.45); }
+
+/* Contact page (phone + scouting form) sits under the fixed header */
+.contact--page { padding-top: calc(64px + clamp(64px, 9vw, 140px)); min-height: 100svh; }
+.contact .eyebrow, .contact__title em { color: rgba(255,255,255,0.6); }
+.phone-block__number:hover { color: #fff; }
+
+/* Buttons and tags in navy */
+.btn--dark, .join .btn, .tag, .call-fab { background: var(--ink); color: #fff; }
+
+@media (max-width: 900px) {
+  .logo small { display: none; }
+  .logo img { height: 26px; }
+  .hero--min { margin-top: 58px; height: calc(100svh - 58px); }
+  .divisions--two { grid-template-columns: 1fr; }
+  .divisions--two .division { aspect-ratio: 4 / 5; }
+}

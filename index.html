@@ -3,129 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ORA Models — Model & Talent Management</title>
-  <meta name="claude:search" content="Prototype website for a fashion model agency, in English and Greek. Visitors browse the roster by division (women, men, curvy, influencers), open model profiles with photo sliders and measurements, read job stories, and apply to become a model. Monochrome, editorial high-fashion look with large photography and serif type.">
-  <meta name="description" content="ORA Models — model and talent management in Athens and Thessaloniki. (Placeholder prototype.)">
+  <title>IMM — Ionian Model Management</title>
+  <meta name="claude:search" content="Prototype website for Ionian Model Management (IMM), a fashion model agency, in English and Greek. Visitors browse the women and men boards, open model profiles with photo sliders and measurements, and apply to become a model. Minimal navy-and-white editorial look with black-and-white photography.">
+  <meta name="description" content="IMM — Ionian Model Management. Women and men model management. (Placeholder prototype.)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/i18n.js"></script>
 </head>
-<body data-page="home">
+<body data-page="home" data-nav-solid="true">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <div id="siteHeader"></div>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero">
+    <!-- HERO: one black-and-white image + the logo, nothing else -->
+    <section class="hero hero--min">
       <div class="hero__media">
         <img src="assets/img/1485968579580-b6d095142e6e-xl.jpg" alt="">
       </div>
-      <div class="hero__content">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Model & Talent Management</p>
-        <h1 class="hero__title">
-          <span class="line"><span data-i18n-html="hero.l1">Faces with</span></span>
-          <span class="line"><span data-i18n-html="hero.l2">a <em>point</em></span></span>
-          <span class="line"><span data-i18n-html="hero.l3">of view.</span></span>
-        </h1>
-        <div class="hero__foot">
-          <p data-i18n="hero.text"></p>
-          <span class="hero__city" data-i18n="hero.city">Athens — Thessaloniki</span>
-        </div>
+      <div class="hero__brand">
+        <img src="assets/brand/imm-lockup-white.png" alt="IMM — Ionian Model Management" width="388" height="166">
+        <a href="#divisions" class="hero__more" data-i18n="hero.cta">Discover</a>
       </div>
-      <a href="#divisions" class="hero__scroll" data-i18n="hero.scroll">Scroll</a>
     </section>
 
-    <!-- DIVISIONS -->
+    <!-- WOMEN / MEN -->
     <section class="divisions-wrap" data-i18n-aria="home.divisions">
-      <div class="divisions" id="divisions"></div>
-    </section>
-
-
-    <!-- NEW FACES -->
-    <section class="faces" id="faces">
-      <header class="section-head section-head--row">
-        <div>
-          <p class="eyebrow reveal" data-i18n="faces.eyebrow">Just signed</p>
-          <h2 class="section-title reveal" data-i18n-html="faces.title">New <em>faces</em></h2>
-        </div>
-      </header>
-      <div class="rail" id="newFaces" tabindex="0" data-i18n-aria="faces.rail"></div>
-    </section>
-
-    <!-- NEWS -->
-    <section class="news" id="news">
-      <header class="section-head">
-        <p class="eyebrow reveal" data-i18n="news.eyebrow">Latest work</p>
-        <h2 class="section-title reveal" data-i18n="news.title">News</h2>
-      </header>
-      <div class="news-grid" id="newsGrid"></div>
-    </section>
-
-    <!-- MANIFESTO -->
-    <section class="manifesto">
-      <img class="manifesto__bg" src="assets/img/1445205170230-053b83016050-xl.jpg" alt="" loading="lazy">
-      <blockquote class="reveal">
-        <span data-i18n-html="manifesto.quote"></span>
-        <cite data-i18n="manifesto.cite"></cite>
-      </blockquote>
-    </section>
-
-
-    <!-- FOR BRANDS -->
-    <section class="services" id="services">
-      <header class="section-head">
-        <p class="eyebrow reveal" data-i18n="services.eyebrow">For brands</p>
-        <h2 class="section-title reveal" data-i18n="services.title">Services</h2>
-      </header>
-      <ul class="services__list" id="servicesList"></ul>
-      <div class="services__preview" id="servicePreview" aria-hidden="true"><img alt=""></div>
-    </section>
-
-    <!-- JOIN CTA -->
-    <section class="join" id="join">
-      <img src="assets/img/1524504388940-b1c1722653e1-lg.jpg" alt="" loading="lazy">
-      <div class="join__content reveal">
-        <p class="eyebrow">Scouting</p>
-        <h2 data-i18n-html="join.title">Become<br>a <em>model</em></h2>
-        <p data-i18n="join.text"></p>
-        <a href="#apply" class="btn" data-i18n="join.cta">Apply now →</a>
-      </div>
-    </section>
-
-    <!-- CONTACT — bookings by phone only; the only form is the scouting application -->
-    <section class="contact" id="contact">
-      <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
-      <h2 class="contact__title reveal" data-i18n-html="contact.title"></h2>
-
-      <div class="phone-block reveal">
-        <div>
-          <p class="phone-block__lead" data-i18n="contact.phoneLead">Bookings by phone</p>
-          <a class="phone-block__number" data-tel></a>
-          <p class="phone-block__hours" data-i18n="contact.hours"></p>
-        </div>
-        <div>
-          <p class="phone-block__lead" data-i18n="contact.emailLead">Briefs & castings by email</p>
-          <a class="phone-block__mail" data-mail></a>
-        </div>
-      </div>
-
-      <div class="apply" id="apply">
-        <p class="eyebrow" data-i18n="apply.eyebrow">Scouting</p>
-        <h3 class="apply__title" data-i18n="tab.join">Become a model</h3>
-        <form class="contact__form" id="joinForm" novalidate>
-          <div class="field"><label for="j-name" data-i18n="f.fullname">Full name *</label><input id="j-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="j-email" data-i18n="f.email">Email *</label><input id="j-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="j-age" data-i18n="f.age">Age *</label><input id="j-age" name="age" type="number" min="14" max="99" required></div>
-          <div class="field"><label for="j-height" data-i18n="f.height">Height (cm) *</label><input id="j-height" name="height" type="number" min="140" max="210" required></div>
-          <div class="field"><label for="j-city" data-i18n="f.city">City</label><input id="j-city" name="city" autocomplete="address-level2"></div>
-          <div class="field"><label for="j-ig" data-i18n="f.instagram">Instagram</label><input id="j-ig" name="instagram" placeholder="@"></div>
-          <div class="field field--full"><label for="j-photos" data-i18n="f.photos">Photos</label><input id="j-photos" name="photos" type="file" accept="image/*" multiple></div>
-          <button type="submit" class="btn" data-i18n="f.sendJoin">Send application →</button>
-          <p class="form__status" role="status"></p>
-        </form>
-      </div>
+      <div class="divisions divisions--two" id="divisions"></div>
     </section>
   </main>
 

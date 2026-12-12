@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   ORA Models — content data (ALL PLACEHOLDER).
+   IMM — Ionian Model Management — content data (ALL PLACEHOLDER).
    Every model, brand, photographer, number and photo is fictional.
    Replace here; every page reads from this file.
 ------------------------------------------------------------------- */
@@ -19,24 +19,22 @@ const M = (slug, name, cat, city, stats, pics, extra = {}) => ({
 
 window.ORA = {
   brand: {
-    name: "ORA",
-    full: "ORA Models",
+    name: "IMM",
+    full: "Ionian Model Management",
     tagline: "Model & Talent Management",
     cities: "Athens — Thessaloniki",
-    email: "booking@ora-models.example",
-    scouting: "scouting@ora-models.example",
+    email: "booking@imm-models.example",
+    scouting: "scouting@imm-models.example",
     phone: "+30 210 000 0000",
     phoneHref: "+302100000000", // used in tel: links — digits only, with country code
     address: "Leof. Vasilissis Sofias 00, Athens",
-    instagram: "@ora.models",
+    instagram: "@imm.models",
   },
 
-  // Divisions = the categories in the menu (inspired by Women / Men / Curvy / Influencers)
+  // Divisions = the categories in the menu (owner: Women and Men only)
   divisions: [
     { key: "women", label: "Women", cover: IMG("1529139574466-a303027c1d8b", 1000) },
     { key: "men", label: "Men", cover: IMG("1520975954732-35dd22299614", 1000) },
-    { key: "curvy", label: "Curvy", cover: IMG("1531746020798-e6953c6e8e04", 1000) },
-    { key: "influencers", label: "Influencers", cover: IMG("1581044777550-4cfa60707c03", 1000) },
   ],
 
 
@@ -78,31 +76,17 @@ window.ORA = {
       { height: 187, chest: 97, waist: 79, hips: null, shoe: 44, hair: "Black", eyes: "Brown" },
       ["1521572267360-ee0c2909d518", "1506794778202-cad84cf45f1d", "1519085360753-af0119f7cbe7"]),
 
-    // ---- CURVY ----
-    M("kalli-moraiti", "Kalli Moraiti", "curvy", "Athens",
+    M("kalli-moraiti", "Kalli Moraiti", "women", "Athens",
       { height: 174, bust: 98, waist: 80, hips: 108, shoe: 39, hair: "Black", eyes: "Brown" },
       ["1531746020798-e6953c6e8e04", "1488426862026-3ee34a7d66df", "1544005313-94ddf0286df2"]),
-    M("ruby-hale", "Ruby Hale", "curvy", "Thessaloniki",
+    M("ruby-hale", "Ruby Hale", "women", "Thessaloniki",
       { height: 173, bust: 100, waist: 82, hips: 110, shoe: 40, hair: "Red", eyes: "Green" },
       ["1526510747491-58f928ec870f", "1438761681033-6461ffad8d80", "1509967419530-da38b4704bc6"],
       { isNew: true }),
-    M("zoe-andros", "Zoe Andros", "curvy", "Athens",
+    M("zoe-andros", "Zoe Andros", "women", "Athens",
       { height: 175, bust: 99, waist: 81, hips: 109, shoe: 40, hair: "Blonde", eyes: "Blue" },
       ["1508214751196-bcfd4ca60f91", "1524250502761-1ac6f2e30d43", "1525134479668-1bee5c7c6845"]),
 
-    // ---- INFLUENCERS ---- (followers instead of measurements)
-    M("mei-laurent", "Mei Laurent", "influencers", "Athens",
-      { followers: "312K", niche: "Fashion · Beauty" },
-      ["1581044777550-4cfa60707c03", "1534751516642-a1af1ef26a56", "1488426862026-3ee34a7d66df"]),
-    M("nora-vale", "Nora Vale", "influencers", "Thessaloniki",
-      { followers: "128K", niche: "Street Style · Travel" },
-      ["1517365830460-955ce3ccd263", "1496440737103-cd596325d314", "1515372039744-b8f02a3ae446"]),
-    M("ivy-kosta", "Ivy Kosta", "influencers", "Athens",
-      { followers: "540K", niche: "Lifestyle · Beauty" },
-      ["1488426862026-3ee34a7d66df", "1531746020798-e6953c6e8e04", "1494790108377-be9c29b29330"]),
-    M("jade-maro", "Jade Maro", "influencers", "Thessaloniki",
-      { followers: "87K", niche: "Sustainable Fashion" },
-      ["1524250502761-1ac6f2e30d43", "1508214751196-bcfd4ca60f91", "1525134479668-1bee5c7c6845"]),
   ],
 
   // News / portfolio posts — "MODEL for BRAND SEASON"
@@ -142,22 +126,8 @@ window.ORA = {
       cover: IMG("1524504388940-b1c1722653e1"),
       gallery: ["1464863979621-258859e62245", "1509967419530-da38b4704bc6", "1496747611176-843222e1e57c"].map((p) => IMG(p, 1000)),
     },
-    {
-      slug: "mei-laurent-x-noma-knit", model: "mei-laurent",
-      brand: "Noma Knit", type: "Social Campaign", season: "FW26", date: "2026-09-10",
-      photographer: "Mei Laurent (self-shot)", stylist: "Noma Knit",
-      cover: IMG("1581044777550-4cfa60707c03"),
-      gallery: ["1534751516642-a1af1ef26a56", "1488426862026-3ee34a7d66df", "1581044777550-4cfa60707c03"].map((p) => IMG(p, 1000)),
-    },
   ],
 
-  // Short list of what brands can book
-  services: [
-    { n: "01", title: "Model Booking", text: "Campaigns, e-commerce, lookbooks and editorials — Athens, Thessaloniki and abroad.", img: IMG("1515886657613-9f3515b0c78f", 800) },
-    { n: "02", title: "Runway & Shows", text: "Full show casting, fittings and on-the-day model coordination.", img: IMG("1524504388940-b1c1722653e1", 800) },
-    { n: "03", title: "Influencer Campaigns", text: "Matching brands with creators, from briefing to reporting.", img: IMG("1581044777550-4cfa60707c03", 800) },
-    { n: "04", title: "Scouting & Development", text: "We find new faces and build their careers, books and placements.", img: IMG("1534528741775-53994a69daeb", 800) },
-  ],
 };
 
 /* Small lookups used by every page */

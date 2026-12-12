@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — IMM</title>
+  <meta name="claude:search" content="Prototype website for Ionian Model Management (IMM), a fashion model agency, in English and Greek. Visitors browse the women and men boards, open model profiles with photo sliders and measurements, and apply to become a model. Minimal navy-and-white editorial look with black-and-white photography.">
+  <meta name="description" content="IMM — Ionian Model Management. Women and men model management. (Placeholder prototype.)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body data-page="contact" data-nav-solid="true">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div id="siteHeader"></div>
+
+  <main id="main" class="contact-page">
+    <section class="contact contact--page" id="contact">
+      <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
+      <h2 class="contact__title reveal" data-i18n-html="contact.title"></h2>
+
+      <div class="phone-block reveal">
+        <div>
+          <p class="phone-block__lead" data-i18n="contact.phoneLead">Bookings by phone</p>
+          <a class="phone-block__number" data-tel></a>
+          <p class="phone-block__hours" data-i18n="contact.hours"></p>
+        </div>
+        <div>
+          <p class="phone-block__lead" data-i18n="contact.emailLead">Briefs & castings by email</p>
+          <a class="phone-block__mail" data-mail></a>
+        </div>
+      </div>
+
+      <div class="apply" id="apply">
+        <p class="eyebrow" data-i18n="apply.eyebrow">Scouting</p>
+        <h3 class="apply__title" data-i18n="tab.join">Become a model</h3>
+        <form class="contact__form" id="joinForm" novalidate>
+          <div class="field"><label for="j-name" data-i18n="f.fullname">Full name *</label><input id="j-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="j-email" data-i18n="f.email">Email *</label><input id="j-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="j-age" data-i18n="f.age">Age *</label><input id="j-age" name="age" type="number" min="14" max="99" required></div>
+          <div class="field"><label for="j-height" data-i18n="f.height">Height (cm) *</label><input id="j-height" name="height" type="number" min="140" max="210" required></div>
+          <div class="field"><label for="j-city" data-i18n="f.city">City</label><input id="j-city" name="city" autocomplete="address-level2"></div>
+          <div class="field"><label for="j-ig" data-i18n="f.instagram">Instagram</label><input id="j-ig" name="instagram" placeholder="@"></div>
+          <div class="field field--full"><label for="j-photos" data-i18n="f.photos">Photos</label><input id="j-photos" name="photos" type="file" accept="image/*" multiple></div>
+          <button type="submit" class="btn" data-i18n="f.sendJoin">Send application →</button>
+          <p class="form__status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
