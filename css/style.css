@@ -556,3 +556,13 @@ body { background: var(--bg); color: var(--ink); }
   .divisions--two { grid-template-columns: 1fr; }
   .divisions--two .division { aspect-ratio: 4 / 5; }
 }
+
+/* v7.1 — clean selections (no boxes) and a brighter, richer navy */
+:root { --ink: #1a3470; --line: rgba(26, 52, 112, 0.14); --accent: #1a3470; --ink-2: #6a7390; }
+.city-filter button, .city-filter button.is-active { border: 0; border-bottom: 1px solid transparent; background: transparent; outline: none; color: var(--ink-2); }
+.city-filter button.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+.city-filter button:hover { color: var(--ink); }
+:focus:not(:focus-visible) { outline: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.hero--min .hero__media::after { background: linear-gradient(180deg, rgba(26,52,112,0.08) 0%, rgba(26,52,112,0.22) 55%, rgba(26,52,112,0.5) 100%); }
+.divisions--two .division::after { background: rgba(26,52,112,0.16); }
