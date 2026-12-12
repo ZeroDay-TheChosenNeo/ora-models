@@ -580,3 +580,59 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .nav.is-open .nav__search { color: #fff; }
   .nav.is-open .logo img { filter: brightness(0) invert(1); }
 }
+
+/* =====================================================================
+   v8 — RALPH LAUREN NAVY (#041e3a), used the way they use it:
+   mostly white; navy for text, headings, buttons and one slim top bar;
+   white footer with navy logo; soft warm grey behind photos.
+   ===================================================================== */
+:root { --ink: #041e3a; --ink-2: #5c6673; --accent: #041e3a; --line: rgba(4, 30, 58, 0.13); --bg-2: #f0efed; }
+
+/* Slim navy bar on top (phone), like RL's announcement bar */
+.topbar { position: fixed; inset: 0 0 auto 0; height: 32px; z-index: 51; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; transition: transform 0.5s var(--ease); }
+.topbar a { color: #fff; }
+.nav, .nav.is-solid { top: 32px; }
+.nav.is-hidden { transform: translateY(calc(-100% - 32px)); }
+body:has(.nav.is-hidden) .topbar { transform: translateY(-100%); }
+.hero--min { margin-top: 96px; height: calc(100svh - 96px); }
+.roster { padding-top: 180px; }
+.profile { padding-top: 160px; }
+.contact--page { padding-top: calc(96px + clamp(56px, 8vw, 120px)); }
+
+/* Photos: neutral, no blue tint; warm grey while loading */
+.hero--min .hero__media::after { background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.45) 100%); }
+.divisions--two .division::after { background: rgba(0,0,0,0.14); }
+.mcard__media, .division, .ncard__media, .slider { background: var(--bg-2); }
+
+/* Contact page: white like the rest, navy type */
+.contact { background: var(--bg); color: var(--ink); }
+.contact .eyebrow, .phone-block__lead, .phone-block__hours { color: var(--ink-2); }
+.contact__title em { color: var(--ink-2); }
+.phone-block__number, .phone-block__mail { color: var(--ink); border-bottom-color: var(--line); }
+.phone-block__number:hover, .phone-block__mail:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.contact .phone-block { border-color: var(--line); }
+.contact__form label { color: var(--ink-2); }
+.contact__form input, .contact__form textarea, .contact__form select { color: var(--ink); border-bottom-color: var(--line); }
+.contact__form input:focus { border-bottom-color: var(--ink); }
+.contact .btn { background: var(--ink); color: #fff; border: 1px solid var(--ink); }
+.contact .btn:hover { background: transparent; color: var(--ink); }
+
+/* Footer: white, navy logo and text, hairline on top */
+.footer { background: var(--bg); color: var(--ink-2); border-top: 1px solid var(--line); }
+.footer__big img { width: min(240px, 56vw); }
+.footer__h { color: var(--ink); }
+.footer a { color: var(--ink-2); }
+.footer a:hover { color: var(--ink); }
+
+/* Mobile menu: white with navy, like RL */
+@media (max-width: 900px) {
+  .hero--min { margin-top: 90px; height: calc(100svh - 90px); }
+  .topbar { font-size: 9.5px; letter-spacing: 0.18em; }
+  .nav__links { background: var(--bg); color: var(--ink); top: 0; }
+  .nav.is-open, .nav.is-open.is-solid { color: var(--ink); background: var(--bg); border-color: var(--line); }
+  .nav.is-open .nav__toggle span { background: var(--ink); }
+  .nav.is-open .nav__search { color: var(--ink); }
+  .nav.is-open .logo img { filter: none; }
+  .nav__links .nav__cta { border-color: var(--ink); color: var(--ink); }
+  .lang-mobile .lang button[aria-pressed="false"] { color: var(--ink-2); }
+}
