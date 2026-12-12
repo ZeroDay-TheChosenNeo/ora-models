@@ -566,3 +566,17 @@ body { background: var(--bg); color: var(--ink); }
 button, a { -webkit-tap-highlight-color: transparent; }
 .hero--min .hero__media::after { background: linear-gradient(180deg, rgba(26,52,112,0.08) 0%, rgba(26,52,112,0.22) 55%, rgba(26,52,112,0.5) 100%); }
 .divisions--two .division::after { background: rgba(26,52,112,0.16); }
+
+/* v7.2 — mobile menu: larger, readable links (v6 small-caps rule was shrinking them) */
+@media (max-width: 900px) {
+  .nav__links { font-size: 40px; letter-spacing: 0.01em; gap: 22px; }
+  .nav__links > a:not(.nav__cta) { font-size: 40px; letter-spacing: 0.01em; line-height: 1.1; }
+  .nav__links .nav__cta { font-size: 13px; letter-spacing: 0.22em; margin-top: 18px; }
+}
+/* open mobile menu: close button and logo in white so they show on navy */
+@media (max-width: 900px) {
+  .nav.is-open, .nav.is-open.is-solid { color: #fff; background: transparent; border-color: transparent; }
+  .nav.is-open .nav__toggle span { background: #fff; }
+  .nav.is-open .nav__search { color: #fff; }
+  .nav.is-open .logo img { filter: brightness(0) invert(1); }
+}
