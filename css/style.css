@@ -692,3 +692,13 @@ body:has(.nav.is-hidden) .topbar { transform: translateY(-100%); }
 }
 .app-form .consent input { width: 18px; height: 18px; padding: 0; border: 1px solid var(--ink); -webkit-appearance: auto; appearance: auto; }
 .photos__row { max-width: 560px; }
+
+/* v9.1 — owner's question set (Google Form): answer rows */
+.choice__row--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+.choice__row--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 520px; }
+.choice__row span { padding: 10px 12px; text-align: center; line-height: 1.35; }
+.choice__row--wide span { letter-spacing: 0.12em; font-size: 11px; }
+.app-form .choice legend { text-transform: none; letter-spacing: 0.02em; font-size: 15px; color: var(--ink); line-height: 1.5; }
+@media (max-width: 480px) { .choice__row--wide { grid-template-columns: 1fr; } }
+.app-form [hidden] { display: none !important; }
+@media (max-width: 480px) { .choice__row--three span { letter-spacing: 0.08em; font-size: 10.5px; padding: 8px 6px; } }

@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=10" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=11" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=10" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=11" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -332,6 +332,9 @@
         if (f) { slot.dataset.url = URL.createObjectURL(f); slot.style.backgroundImage = `url("${slot.dataset.url}")`; slot.classList.add("has-file"); }
         else { slot.style.backgroundImage = ""; slot.classList.remove("has-file"); }
       }));
+      // Agency name only when "represented by an agency" = Yes
+      const agencyField = $("#agencyField", form);
+      if (agencyField) $$('[name="represented"]', form).forEach((r) => r.addEventListener("change", () => { agencyField.hidden = !(r.checked && r.value === "yes"); }));
       const age = (v) => { const d = new Date(v + "T00:00"), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -353,6 +356,7 @@
         status.textContent = t("f.ok");
         form.reset();
         $$(".photo-slot", form).forEach((s) => { s.style.backgroundImage = ""; s.classList.remove("has-file"); });
+        if (agencyField) agencyField.hidden = true;
       });
     });
   }
