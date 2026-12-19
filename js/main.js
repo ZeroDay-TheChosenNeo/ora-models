@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=14" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=15" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=14" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=15" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -183,16 +183,12 @@
     const label = divLabel(current);
     document.title = `${label} — IMM`;
     $("#divTitle").textContent = label;
-    $("#divTabs").innerHTML = D.divisions.map((d) =>
-      `<a href="models.html?cat=${d.key}" class="${d.key === current ? "is-active" : ""}" ${d.key === current ? 'aria-current="page"' : ""}>${esc(divLabel(d.key))} <sup>${D.models.filter((m) => m.cat === d.key).length}</sup></a>`).join("");
-
     const all = D.models.filter((m) => m.cat === current);
     const cities = ["All", ...D.cities];
     let city = "All";
     const cityWrap = $("#cityFilter");
     const draw = () => {
-      const q = $("#rosterSearch").value.trim().toLowerCase();
-      const list = all.filter((m) => (city === "All" || m.city === city) && m.name.toLowerCase().includes(q));
+      const list = all.filter((m) => city === "All" || m.city === city);
       $("#rosterGrid").innerHTML = list.length ? list.map(modelCard).join("") : `<p class="empty">${esc(t("roster.empty"))}</p>`;
       $$("#rosterGrid .reveal").forEach((el) => el.classList.add("is-in"));
       $("#rosterCount").textContent = list.length === 1 ? t("roster.count1") : t("roster.countN", { n: list.length });
@@ -204,7 +200,6 @@
       $$("button", cityWrap).forEach((x) => x.classList.toggle("is-active", x === b));
       draw();
     });
-    $("#rosterSearch").addEventListener("input", draw);
     draw();
   }
 
