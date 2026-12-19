@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=12" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=13" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=12" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=13" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -187,7 +187,7 @@
       `<a href="models.html?cat=${d.key}" class="${d.key === current ? "is-active" : ""}" ${d.key === current ? 'aria-current="page"' : ""}>${esc(divLabel(d.key))} <sup>${D.models.filter((m) => m.cat === d.key).length}</sup></a>`).join("");
 
     const all = D.models.filter((m) => m.cat === current);
-    const cities = ["All", ...new Set(all.map((m) => m.city))];
+    const cities = ["All", ...D.cities];
     let city = "All";
     const cityWrap = $("#cityFilter");
     const draw = () => {
@@ -219,19 +219,25 @@
     const work = D.news.filter((n) => n.model === m.slug);
     const more = D.models.filter((x) => x.cat === m.cat && x.slug !== m.slug);
 
-    $("#model").innerHTML = `
-      <section class="profile">
-        <div class="profile__gallery">
-          <div class="slider" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="${esc(m.name)} — ${esc(t("p.portfolio"))}">
-            ${m.images.map((src, i) => `<figure class="slider__slide${i === 0 ? " is-active" : ""}"><img src="${src}" alt="${esc(m.name)} — ${esc(t("p.photo"))} ${i + 1}" ${i ? 'loading="lazy"' : ""}></figure>`).join("")}
-            <button class="slider__btn slider__btn--prev" aria-label="${esc(t("p.prev"))}">←</button>
-            <button class="slider__btn slider__btn--next" aria-label="${esc(t("p.next"))}">→</button>
+    // One row of photos (portfolio / polaroids): swipe or side arrows, click to enlarge
+    const photoRow = (key, title, pics) => !pics.length ? "" : `
+        <section class="book__row book__row--${key}" aria-label="${esc(m.name)} — ${esc(title)}">
+          <h2 class="book__title">${esc(title)}</h2>
+          <div class="book__wrap">
+            <button class="book__arrow book__arrow--prev" aria-label="${esc(t("p.prev"))}">‹</button>
+            <div class="rail book__rail">${pics.map((src, i) => `<button class="book__photo" data-i="${i}" aria-label="${esc(t("p.zoom", { n: i + 1 }))}"><img src="${src}" alt="${esc(m.name)} — ${esc(title)} ${i + 1}" ${key === "portfolio" ? "" : 'loading="lazy"'}></button>`).join("")}</div>
+            <button class="book__arrow book__arrow--next" aria-label="${esc(t("p.next"))}">›</button>
           </div>
-          <p class="slider__count" aria-live="polite"><span id="slideN">1</span> / ${m.images.length}</p>
-          <div class="thumbs">${m.images.map((src, i) => `<button class="${i === 0 ? "is-active" : ""}" data-i="${i}" aria-label="${esc(t("p.show", { n: i + 1 }))}"><img src="${src.replace("-lg.jpg", "-sm.jpg")}" alt="" loading="lazy"></button>`).join("")}</div>
-        </div>
+        </section>`;
+
+    $("#model").innerHTML = `
+      <div class="book">
+        <a class="back" href="models.html?cat=${m.cat}">← ${esc(divLabel(m.cat))}</a>
+        ${photoRow("portfolio", t("p.portfolioTitle"), m.images)}
+        ${photoRow("polaroids", t("p.polaroids"), m.polaroids)}
+      </div>
+      <section class="profile profile--below">
         <aside class="profile__info">
-          <a class="back" href="models.html?cat=${m.cat}">← ${esc(divLabel(m.cat))}</a>
           <h1 class="profile__name">${esc(first)}<br>${esc(m.name.split(" ").slice(1).join(" "))}</h1>
           <dl class="stats-list">${stats.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>
           <p class="profile__ig">Instagram <a href="#" aria-label="Instagram (placeholder)">${esc(m.instagram)}</a></p>
@@ -241,7 +247,7 @@
       </section>
       ${work.length ? `
       <section class="block">
-        <header class="section-head"><p class="eyebrow">${esc(t("p.latest"))}</p><h2 class="section-title section-title--sm">${esc(t("p.portfolioTitle"))}</h2></header>
+        <header class="section-head"><h2 class="section-title section-title--sm">${esc(t("p.latest"))}</h2></header>
         <div class="news-grid">${work.map(newsCard).join("")}</div>
       </section>` : ""}
       ${more.length ? `
@@ -250,27 +256,42 @@
         <div class="rail">${more.slice(0, 6).map(modelCard).join("")}</div>
       </section>` : ""}`;
 
-    // Slider: arrows, thumbs, keyboard, swipe
-    const slides = $$(".slider__slide"), thumbs = $$(".thumbs button");
-    let i = 0;
+    // Rows: arrows appear only when there are more photos than fit
+    const rows = { portfolio: m.images, polaroids: m.polaroids };
+    Object.keys(rows).forEach((key) => {
+      const row = $(`.book__row--${key}`); if (!row) return;
+      const rail = $(".book__rail", row);
+      railControls(rail, $(".book__arrow--prev", row), $(".book__arrow--next", row));
+      const fit = () => row.classList.toggle("has-more", rail.scrollWidth > rail.clientWidth + 4);
+      new ResizeObserver(fit).observe(rail); fit();
+      rail.addEventListener("click", (e) => { const b = e.target.closest(".book__photo"); if (b) openBox(rows[key], +b.dataset.i); });
+    });
+
+    // Full-screen photo viewer (Esc closes, arrow keys / swipe / click on the sides move)
+    const box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", m.name);
+    box.innerHTML = `<img alt=""><button class="lightbox__close" aria-label="${esc(t("p.close"))}">×</button>
+      <button class="lightbox__nav lightbox__nav--prev" aria-label="${esc(t("p.prev"))}">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" aria-label="${esc(t("p.next"))}">›</button><p class="lightbox__n" aria-live="polite"></p>`;
+    document.body.append(box);
+    let pics = [], i = 0, x0 = null;
     const go = (n) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
-      thumbs.forEach((tb, k) => tb.classList.toggle("is-active", k === i));
-      $("#slideN").textContent = i + 1;
+      i = (n + pics.length) % pics.length;
+      $("img", box).src = pics[i]; $("img", box).alt = `${m.name} ${i + 1}`;
+      $(".lightbox__n", box).textContent = `${i + 1} / ${pics.length}`;
     };
-    $(".slider__btn--prev").addEventListener("click", () => go(i - 1));
-    $(".slider__btn--next").addEventListener("click", () => go(i + 1));
-    thumbs.forEach((tb) => tb.addEventListener("click", () => go(+tb.dataset.i)));
-    const slider = $("#slider");
-    slider.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
-    let x0 = null;
-    slider.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-    slider.addEventListener("touchend", (e) => {
+    const openBox = (list, n) => { pics = list; go(n); box.showModal(); };
+    $(".lightbox__close", box).addEventListener("click", () => box.close());
+    $(".lightbox__nav--prev", box).addEventListener("click", () => go(i - 1));
+    $(".lightbox__nav--next", box).addEventListener("click", () => go(i + 1));
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(i - 1); if (e.key === "ArrowRight") go(i + 1); });
+    box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    box.addEventListener("touchend", (e) => {
       if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
-      x0 = null;
     });
   }
 

@@ -7,10 +7,13 @@
 // Photos live in assets/img as <unsplash-id>-sm.jpg (700px wide) and -lg.jpg (1400px wide).
 const IMG = (id, w = 1400) => `assets/img/${id}-${w <= 700 ? "sm" : "lg"}.jpg`;
 
-/* Helper to build a model entry. `pics` = Unsplash photo IDs, first one is the cover. */
+/* Helper to build a model entry. `pics` = portfolio photo IDs, first one is the cover.
+   Polaroids (plain digitals): pass `polaroids: ["id", ...].map((p) => IMG(p))` in `extra`.
+   Until the owner sends real ones, the portfolio photos are reused as placeholders. */
 const M = (slug, name, cat, city, stats, pics, extra = {}) => ({
   slug, name, cat, city, ...stats,
   images: pics.map((p) => IMG(p)),
+  polaroids: [...pics.slice(1), pics[0]].map((p) => IMG(p)),
   thumb: IMG(pics[0], 700),
   thumb2: IMG(pics[1] || pics[0], 700),
   instagram: "@" + slug.replace(/-/g, "."),
@@ -22,7 +25,7 @@ window.ORA = {
     name: "IMM",
     full: "Ionian Model Management",
     tagline: "Model & Talent Management",
-    cities: "Athens — Thessaloniki",
+    cities: "Athens — Thessaloniki — Corfu",
     email: "booking@imm-models.example",
     scouting: "scouting@imm-models.example",
     phone: "+30 210 000 0000",
@@ -31,11 +34,15 @@ window.ORA = {
     instagram: "@imm.models",
   },
 
-  // Divisions = the categories in the menu (owner: Women and Men only)
+  // Divisions = the categories in the menu (Influencers = women and men together)
   divisions: [
     { key: "women", label: "Women", cover: IMG("1529139574466-a303027c1d8b", 1000) },
     { key: "men", label: "Men", cover: IMG("1520975954732-35dd22299614", 1000) },
+    { key: "influencers", label: "Influencers", cover: IMG("1581044777550-4cfa60707c03", 1000) },
   ],
+
+  // Areas shown as filters in EVERY division, in this order
+  cities: ["Athens", "Thessaloniki", "Corfu"],
 
 
   models: [
@@ -54,7 +61,7 @@ window.ORA = {
     M("lia-sotiriou", "Lia Sotiriou", "women", "Athens",
       { height: 175, bust: 78, waist: 58, hips: 87, shoe: 38, hair: "Red", eyes: "Blue" },
       ["1438761681033-6461ffad8d80", "1534751516642-a1af1ef26a56", "1503104834685-7205e8607eb9", "1515886657613-9f3515b0c78f"]),
-    M("mara-doukas", "Mara Doukas", "women", "Athens",
+    M("mara-doukas", "Mara Doukas", "women", "Corfu",
       { height: 179, bust: 82, waist: 61, hips: 90, shoe: 40, hair: "Brown", eyes: "Blue" },
       ["1529626455594-4ff0802cfb7e", "1503185912284-5271ff81b9a8", "1525134479668-1bee5c7c6845", "1483985988355-763728e1935b"]),
     M("sofia-renn", "Sofia Renn", "women", "Thessaloniki",
@@ -72,7 +79,7 @@ window.ORA = {
     M("theo-lind", "Theo Lind", "men", "Thessaloniki",
       { height: 185, chest: 94, waist: 76, hips: null, shoe: 43, hair: "Light Brown", eyes: "Blue" },
       ["1513956589380-bad6acb9b9d4", "1504593811423-6dd665756598", "1539571696357-5a69c17a67c6"]),
-    M("marco-elias", "Marco Elias", "men", "Athens",
+    M("marco-elias", "Marco Elias", "men", "Corfu",
       { height: 187, chest: 97, waist: 79, hips: null, shoe: 44, hair: "Black", eyes: "Brown" },
       ["1521572267360-ee0c2909d518", "1506794778202-cad84cf45f1d", "1519085360753-af0119f7cbe7"]),
 
@@ -83,10 +90,32 @@ window.ORA = {
       { height: 173, bust: 100, waist: 82, hips: 110, shoe: 40, hair: "Red", eyes: "Green" },
       ["1526510747491-58f928ec870f", "1438761681033-6461ffad8d80", "1509967419530-da38b4704bc6"],
       { isNew: true }),
-    M("zoe-andros", "Zoe Andros", "women", "Athens",
+    M("zoe-andros", "Zoe Andros", "women", "Corfu",
       { height: 175, bust: 99, waist: 81, hips: 109, shoe: 40, hair: "Blonde", eyes: "Blue" },
       ["1508214751196-bcfd4ca60f91", "1524250502761-1ac6f2e30d43", "1525134479668-1bee5c7c6845"]),
 
+    // ---- INFLUENCERS ---- (women and men together; followers + niche instead of measurements)
+    M("mei-laurent", "Mei Laurent", "influencers", "Athens",
+      { followers: "312K", niche: "Fashion · Beauty" },
+      ["1581044777550-4cfa60707c03", "1534751516642-a1af1ef26a56", "1488426862026-3ee34a7d66df"]),
+    M("aris-velen", "Aris Velen", "influencers", "Corfu",
+      { followers: "204K", niche: "Menswear · Travel" },
+      ["1539571696357-5a69c17a67c6", "1513956589380-bad6acb9b9d4", "1504593811423-6dd665756598"]),
+    M("nora-vale", "Nora Vale", "influencers", "Thessaloniki",
+      { followers: "128K", niche: "Street Style · Travel" },
+      ["1517365830460-955ce3ccd263", "1496440737103-cd596325d314", "1515372039744-b8f02a3ae446"]),
+    M("max-oren", "Max Oren", "influencers", "Athens",
+      { followers: "176K", niche: "Street Style · Music" },
+      ["1504593811423-6dd665756598", "1539571696357-5a69c17a67c6", "1520975954732-35dd22299614"]),
+    M("ivy-kosta", "Ivy Kosta", "influencers", "Athens",
+      { followers: "540K", niche: "Lifestyle · Beauty" },
+      ["1488426862026-3ee34a7d66df", "1531746020798-e6953c6e8e04", "1494790108377-be9c29b29330"]),
+    M("paul-denis", "Paul Denis", "influencers", "Thessaloniki",
+      { followers: "95K", niche: "Tailoring · Lifestyle" },
+      ["1519085360753-af0119f7cbe7", "1506794778202-cad84cf45f1d", "1521572267360-ee0c2909d518"]),
+    M("jade-maro", "Jade Maro", "influencers", "Corfu",
+      { followers: "87K", niche: "Sustainable Fashion" },
+      ["1524250502761-1ac6f2e30d43", "1508214751196-bcfd4ca60f91", "1525134479668-1bee5c7c6845"]),
   ],
 
   // News / portfolio posts — "MODEL for BRAND SEASON"

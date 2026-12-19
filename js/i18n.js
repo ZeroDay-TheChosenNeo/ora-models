@@ -24,7 +24,7 @@
       "hero.eyebrow": "Model & Talent Management",
       "hero.l1": "Faces with", "hero.l2": "a <em>point</em>", "hero.l3": "of view.",
       "hero.text": "We scout, develop and represent models and creators — and connect them with the brands, photographers and magazines that shape fashion.",
-      "hero.city": "Athens — Thessaloniki", "hero.scroll": "Scroll",
+      "hero.city": "Athens — Thessaloniki — Corfu", "hero.scroll": "Scroll",
       "home.divisions": "Divisions",
       "home.talents": "{n} talents →",
       "faces.eyebrow": "Just signed", "faces.title": "New <em>faces</em>",
@@ -71,7 +71,7 @@
       "p.shoe": "Shoe", "p.hair": "Hair", "p.eyes": "Eyes", "p.followers": "Followers", "p.niche": "Niche",
       "p.basedIn": "Based in", "p.photo": "photo", "p.prev": "Previous photo", "p.next": "Next photo",
       "p.show": "Show photo {n}", "p.portfolio": "portfolio", "p.call": "Call to book {name}", "p.callNote": "Bookings are made by phone only.",
-      "p.latest": "Latest work", "p.portfolioTitle": "Portfolio", "p.more": "More {div}", "p.alsoLike": "You may also like",
+      "p.latest": "Latest work", "p.portfolioTitle": "Portfolio", "p.polaroids": "Polaroids", "p.zoom": "Enlarge photo {n}", "p.close": "Close", "p.more": "More {div}", "p.alsoLike": "You may also like",
 
       "s.model": "Model", "s.client": "Client", "s.photo": "Photographed by", "s.styling": "Styling",
       "s.gallery": "Gallery", "s.galleryRail": "Story gallery, scroll horizontally", "s.prev": "Previous", "s.next": "Next",
@@ -143,7 +143,7 @@
       "p.shoe": "Παπούτσι", "p.hair": "Μαλλιά", "p.eyes": "Μάτια", "p.followers": "Followers", "p.niche": "Θεματολογία",
       "p.basedIn": "Βάση", "p.photo": "φωτογραφία", "p.prev": "Προηγούμενη φωτογραφία", "p.next": "Επόμενη φωτογραφία",
       "p.show": "Εμφάνιση φωτογραφίας {n}", "p.portfolio": "portfolio", "p.call": "Τηλεφωνική κράτηση · {name}", "p.callNote": "Οι κρατήσεις γίνονται μόνο τηλεφωνικά.",
-      "p.latest": "Πρόσφατες δουλειές", "p.portfolioTitle": "Portfolio", "p.more": "Περισσότερα: {div}", "p.alsoLike": "Μπορεί να σας αρέσουν",
+      "p.latest": "Πρόσφατες δουλειές", "p.portfolioTitle": "Portfolio", "p.polaroids": "Polaroids", "p.zoom": "Μεγέθυνση φωτογραφίας {n}", "p.close": "Κλείσιμο", "p.more": "Περισσότερα: {div}", "p.alsoLike": "Μπορεί να σας αρέσουν",
 
       "s.model": "Μοντέλο", "s.client": "Πελάτης", "s.photo": "Φωτογραφία", "s.styling": "Styling",
       "s.gallery": "Gallery", "s.galleryRail": "Gallery, οριζόντια κύλιση", "s.prev": "Προηγούμενη", "s.next": "Επόμενη",
@@ -153,13 +153,13 @@
       "brand.address": "Λεωφ. Βασιλίσσης Σοφίας 00, Αθήνα",
       // Translations of values that live in js/data.js (cities, hair, eyes, job types, niches)
       values: {
-        "Athens": "Αθήνα", "Thessaloniki": "Θεσσαλονίκη",
+        "Athens": "Αθήνα", "Thessaloniki": "Θεσσαλονίκη", "Corfu": "Κέρκυρα",
         "Dark Brown": "Σκούρα καστανά", "Brown": "Καστανά", "Light Brown": "Ανοιχτά καστανά",
         "Blonde": "Ξανθά", "Red": "Κόκκινα", "Black": "Μαύρα",
         "Green": "Πράσινα", "Hazel": "Φουντουκί", "Blue": "Μπλε",
         "Campaign": "Καμπάνια", "Runway": "Επίδειξη", "Social Campaign": "Καμπάνια social",
         "Fashion · Beauty": "Μόδα · Ομορφιά", "Street Style · Travel": "Street style · Ταξίδια",
-        "Lifestyle · Beauty": "Lifestyle · Ομορφιά", "Sustainable Fashion": "Βιώσιμη μόδα",
+        "Menswear · Travel": "Ανδρική μόδα · Ταξίδια", "Street Style · Music": "Street style · Μουσική", "Tailoring · Lifestyle": "Κοστούμι · Lifestyle", "Lifestyle · Beauty": "Lifestyle · Ομορφιά", "Sustainable Fashion": "Βιώσιμη μόδα",
       },
     },
   };
