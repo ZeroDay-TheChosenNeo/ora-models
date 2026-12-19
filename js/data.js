@@ -34,11 +34,10 @@ window.ORA = {
     instagram: "@imm.models",
   },
 
-  // Divisions = the categories in the menu (Influencers = women and men together)
+  // Divisions = the categories in the menu (owner: Women and Men only)
   divisions: [
     { key: "women", label: "Women", cover: IMG("1529139574466-a303027c1d8b", 1000) },
     { key: "men", label: "Men", cover: IMG("1520975954732-35dd22299614", 1000) },
-    { key: "influencers", label: "Influencers", cover: IMG("1581044777550-4cfa60707c03", 1000) },
   ],
 
   // Areas shown as filters in EVERY division, in this order
@@ -93,29 +92,6 @@ window.ORA = {
     M("zoe-andros", "Zoe Andros", "women", "Corfu",
       { height: 175, bust: 99, waist: 81, hips: 109, shoe: 40, hair: "Blonde", eyes: "Blue" },
       ["1508214751196-bcfd4ca60f91", "1524250502761-1ac6f2e30d43", "1525134479668-1bee5c7c6845"]),
-
-    // ---- INFLUENCERS ---- (women and men together; followers + niche instead of measurements)
-    M("mei-laurent", "Mei Laurent", "influencers", "Athens",
-      { followers: "312K", niche: "Fashion · Beauty" },
-      ["1581044777550-4cfa60707c03", "1534751516642-a1af1ef26a56", "1488426862026-3ee34a7d66df"]),
-    M("aris-velen", "Aris Velen", "influencers", "Corfu",
-      { followers: "204K", niche: "Menswear · Travel" },
-      ["1539571696357-5a69c17a67c6", "1513956589380-bad6acb9b9d4", "1504593811423-6dd665756598"]),
-    M("nora-vale", "Nora Vale", "influencers", "Thessaloniki",
-      { followers: "128K", niche: "Street Style · Travel" },
-      ["1517365830460-955ce3ccd263", "1496440737103-cd596325d314", "1515372039744-b8f02a3ae446"]),
-    M("max-oren", "Max Oren", "influencers", "Athens",
-      { followers: "176K", niche: "Street Style · Music" },
-      ["1504593811423-6dd665756598", "1539571696357-5a69c17a67c6", "1520975954732-35dd22299614"]),
-    M("ivy-kosta", "Ivy Kosta", "influencers", "Athens",
-      { followers: "540K", niche: "Lifestyle · Beauty" },
-      ["1488426862026-3ee34a7d66df", "1531746020798-e6953c6e8e04", "1494790108377-be9c29b29330"]),
-    M("paul-denis", "Paul Denis", "influencers", "Thessaloniki",
-      { followers: "95K", niche: "Tailoring · Lifestyle" },
-      ["1519085360753-af0119f7cbe7", "1506794778202-cad84cf45f1d", "1521572267360-ee0c2909d518"]),
-    M("jade-maro", "Jade Maro", "influencers", "Corfu",
-      { followers: "87K", niche: "Sustainable Fashion" },
-      ["1524250502761-1ac6f2e30d43", "1508214751196-bcfd4ca60f91", "1525134479668-1bee5c7c6845"]),
   ],
 
   // News / portfolio posts — "MODEL for BRAND SEASON"

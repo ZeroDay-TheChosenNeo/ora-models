@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=15" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=16" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=15" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=16" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -139,7 +139,7 @@
         ${m.isNew ? `<span class="tag">${esc(t("card.newFace"))}</span>` : ""}
       </div>
       <h3 class="mcard__name">${esc(m.name)}</h3>
-      <p class="mcard__meta">${m.cat === "influencers" ? esc(t("card.followers", { n: m.followers })) : `${m.height} cm`} · ${esc(v(m.city))}</p>
+      <p class="mcard__meta">${m.height} cm · ${esc(v(m.city))}</p>
     </a>`;
 
   const newsCard = (n) => {
@@ -207,9 +207,7 @@
     const m = D.modelBySlug(qs("m")) || D.models[0];
     const first = m.name.split(" ")[0];
     document.title = `${m.name} — IMM`;
-    const stats = m.cat === "influencers"
-      ? [[t("p.followers"), m.followers], [t("p.niche"), v(m.niche)], [t("p.basedIn"), v(m.city)]]
-      : [[t("p.height"), m.height], [t(m.cat === "men" ? "p.chest" : "p.bust"), m.bust ?? m.chest], [t("p.waist"), m.waist], [t("p.hips"), m.hips], [t("p.shoe"), m.shoe], [t("p.hair"), v(m.hair)], [t("p.eyes"), v(m.eyes)]]
+    const stats = [[t("p.height"), m.height], [t(m.cat === "men" ? "p.chest" : "p.bust"), m.bust ?? m.chest], [t("p.waist"), m.waist], [t("p.hips"), m.hips], [t("p.shoe"), m.shoe], [t("p.hair"), v(m.hair)], [t("p.eyes"), v(m.eyes)]]
           .filter(([, val]) => val != null);
     const work = D.news.filter((n) => n.model === m.slug);
     const more = D.models.filter((x) => x.cat === m.cat && x.slug !== m.slug);

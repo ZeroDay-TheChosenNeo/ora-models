@@ -17,13 +17,13 @@
       "nav.search": "Search models", "nav.menuOpen": "Open menu", "nav.menuClose": "Close menu",
       "nav.lang": "Language",
       "search.placeholder": "Search model…", "search.close": "Close search", "search.none": "No model found for “{q}”.",
-      "div.women": "Women", "div.men": "Men", "div.curvy": "Curvy", "div.influencers": "Influencers",
+      "div.women": "Women", "div.men": "Men", "div.curvy": "Curvy",
       "footer.divisions": "Divisions", "footer.booking": "Booking", "footer.studio": "Studio",
       "footer.note": "Prototype — placeholder content.",
 
       "hero.eyebrow": "Model & Talent Management",
       "hero.l1": "Faces with", "hero.l2": "a <em>point</em>", "hero.l3": "of view.",
-      "hero.text": "We scout, develop and represent models and creators — and connect them with the brands, photographers and magazines that shape fashion.",
+      "hero.text": "We scout, develop and represent models — and connect them with the brands, photographers and magazines that shape fashion.",
       "hero.city": "Athens — Thessaloniki — Corfu", "hero.scroll": "Scroll",
       "home.divisions": "Divisions",
       "home.talents": "{n} talents →",
@@ -35,7 +35,6 @@
       "services.eyebrow": "For brands", "services.title": "Services",
       "services.01.title": "Model Booking", "services.01.text": "Campaigns, e-commerce, lookbooks and editorials — Athens, Thessaloniki and abroad.",
       "services.02.title": "Runway & Shows", "services.02.text": "Full show casting, fittings and on-the-day model coordination.",
-      "services.03.title": "Influencer Campaigns", "services.03.text": "Matching brands with creators, from briefing to reporting.",
       "services.04.title": "Scouting & Development", "services.04.text": "We find new faces and build their careers, books and placements.",
       "join.title": "Become<br>a <em>model</em>",
       "join.text": "No experience needed. Send us four natural photos — no make-up, no filters — and a few details. We reply to every application.",
@@ -65,10 +64,10 @@
       "roster.searchLabel": "Search by name", "roster.cityLabel": "Filter by city",
       "roster.count1": "1 talent", "roster.countN": "{n} talents", "roster.empty": "No talents match your search.",
 
-      "card.newFace": "New face", "card.followers": "{n} followers", "card.for": "{type} for {brand}",
+      "card.newFace": "New face", "card.for": "{type} for {brand}",
 
       "p.height": "Height", "p.bust": "Bust", "p.chest": "Chest", "p.waist": "Waist", "p.hips": "Hips",
-      "p.shoe": "Shoe", "p.hair": "Hair", "p.eyes": "Eyes", "p.followers": "Followers", "p.niche": "Niche",
+      "p.shoe": "Shoe", "p.hair": "Hair", "p.eyes": "Eyes",
       "p.basedIn": "Based in", "p.photo": "photo", "p.prev": "Previous photo", "p.next": "Next photo",
       "p.show": "Show photo {n}", "p.portfolio": "portfolio", "p.call": "Call to book {name}", "p.callNote": "Bookings are made by phone only.",
       "p.latest": "Latest work", "p.portfolioTitle": "Portfolio", "p.polaroids": "Polaroids", "p.zoom": "Enlarge photo {n}", "p.close": "Close", "p.more": "More {div}", "p.alsoLike": "You may also like",
@@ -89,13 +88,13 @@
       "nav.search": "Αναζήτηση μοντέλων", "nav.menuOpen": "Άνοιγμα μενού", "nav.menuClose": "Κλείσιμο μενού",
       "nav.lang": "Γλώσσα",
       "search.placeholder": "Αναζήτηση μοντέλου…", "search.close": "Κλείσιμο αναζήτησης", "search.none": "Δεν βρέθηκε μοντέλο για «{q}».",
-      "div.women": "Γυναίκες", "div.men": "Άνδρες", "div.curvy": "Curvy", "div.influencers": "Influencers",
+      "div.women": "Γυναίκες", "div.men": "Άνδρες", "div.curvy": "Curvy",
       "footer.divisions": "Κατηγορίες", "footer.booking": "Κρατήσεις", "footer.studio": "Γραφεία",
       "footer.note": "Πρότυπο — ενδεικτικό περιεχόμενο.",
 
       "hero.eyebrow": "Διαχείριση Μοντέλων & Ταλέντων",
       "hero.l1": "Πρόσωπα", "hero.l2": "με <em>δική</em>", "hero.l3": "τους ματιά.",
-      "hero.text": "Ανακαλύπτουμε, εξελίσσουμε και εκπροσωπούμε μοντέλα και creators — και τα φέρνουμε κοντά στα brands, τους φωτογράφους και τα περιοδικά που διαμορφώνουν τη μόδα.",
+      "hero.text": "Ανακαλύπτουμε, εξελίσσουμε και εκπροσωπούμε μοντέλα — και τα φέρνουμε κοντά στα brands, τους φωτογράφους και τα περιοδικά που διαμορφώνουν τη μόδα.",
       "hero.city": "Αθήνα — Θεσσαλονίκη", "hero.scroll": "Κύλιση",
       "home.divisions": "Κατηγορίες",
       "home.talents": "{n} ταλέντα →",
@@ -107,7 +106,6 @@
       "services.eyebrow": "Για brands", "services.title": "Υπηρεσίες",
       "services.01.title": "Κρατήσεις μοντέλων", "services.01.text": "Καμπάνιες, e-commerce, lookbooks και editorials — σε Αθήνα, Θεσσαλονίκη και εξωτερικό.",
       "services.02.title": "Επιδείξεις & Shows", "services.02.text": "Πλήρες casting για επιδείξεις, πρόβες και συντονισμός των μοντέλων την ημέρα του show.",
-      "services.03.title": "Καμπάνιες με influencers", "services.03.text": "Ταιριάζουμε brands με creators, από το brief μέχρι το τελικό reporting.",
       "services.04.title": "Scouting & εξέλιξη", "services.04.text": "Ανακαλύπτουμε νέα πρόσωπα και χτίζουμε την καριέρα τους, το book τους και τις τοποθετήσεις τους.",
       "join.title": "Γίνε<br><em>μοντέλο</em>",
       "join.text": "Δεν χρειάζεται εμπειρία. Στείλε μας τέσσερις φυσικές φωτογραφίες — χωρίς μακιγιάζ, χωρίς φίλτρα — και λίγα στοιχεία. Απαντάμε σε κάθε αίτηση.",
@@ -137,10 +135,10 @@
       "roster.searchLabel": "Αναζήτηση με όνομα", "roster.cityLabel": "Φίλτρο ανά πόλη",
       "roster.count1": "1 ταλέντο", "roster.countN": "{n} ταλέντα", "roster.empty": "Κανένα αποτέλεσμα για την αναζήτησή σας.",
 
-      "card.newFace": "Νέο πρόσωπο", "card.followers": "{n} followers", "card.for": "{type} για {brand}",
+      "card.newFace": "Νέο πρόσωπο", "card.for": "{type} για {brand}",
 
       "p.height": "Ύψος", "p.bust": "Στήθος", "p.chest": "Στήθος", "p.waist": "Μέση", "p.hips": "Περιφέρεια",
-      "p.shoe": "Παπούτσι", "p.hair": "Μαλλιά", "p.eyes": "Μάτια", "p.followers": "Followers", "p.niche": "Θεματολογία",
+      "p.shoe": "Παπούτσι", "p.hair": "Μαλλιά", "p.eyes": "Μάτια",
       "p.basedIn": "Βάση", "p.photo": "φωτογραφία", "p.prev": "Προηγούμενη φωτογραφία", "p.next": "Επόμενη φωτογραφία",
       "p.show": "Εμφάνιση φωτογραφίας {n}", "p.portfolio": "portfolio", "p.call": "Τηλεφωνική κράτηση · {name}", "p.callNote": "Οι κρατήσεις γίνονται μόνο τηλεφωνικά.",
       "p.latest": "Πρόσφατες δουλειές", "p.portfolioTitle": "Portfolio", "p.polaroids": "Polaroids", "p.zoom": "Μεγέθυνση φωτογραφίας {n}", "p.close": "Κλείσιμο", "p.more": "Περισσότερα: {div}", "p.alsoLike": "Μπορεί να σας αρέσουν",
@@ -151,15 +149,13 @@
       "newsTitle": "{model} για {brand} {season}",
 
       "brand.address": "Λεωφ. Βασιλίσσης Σοφίας 00, Αθήνα",
-      // Translations of values that live in js/data.js (cities, hair, eyes, job types, niches)
+      // Translations of values that live in js/data.js (cities, hair, eyes, job types)
       values: {
         "Athens": "Αθήνα", "Thessaloniki": "Θεσσαλονίκη", "Corfu": "Κέρκυρα",
         "Dark Brown": "Σκούρα καστανά", "Brown": "Καστανά", "Light Brown": "Ανοιχτά καστανά",
         "Blonde": "Ξανθά", "Red": "Κόκκινα", "Black": "Μαύρα",
         "Green": "Πράσινα", "Hazel": "Φουντουκί", "Blue": "Μπλε",
         "Campaign": "Καμπάνια", "Runway": "Επίδειξη", "Social Campaign": "Καμπάνια social",
-        "Fashion · Beauty": "Μόδα · Ομορφιά", "Street Style · Travel": "Street style · Ταξίδια",
-        "Menswear · Travel": "Ανδρική μόδα · Ταξίδια", "Street Style · Music": "Street style · Μουσική", "Tailoring · Lifestyle": "Κοστούμι · Lifestyle", "Lifestyle · Beauty": "Lifestyle · Ομορφιά", "Sustainable Fashion": "Βιώσιμη μόδα",
       },
     },
   };
