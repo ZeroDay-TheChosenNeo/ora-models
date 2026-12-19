@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
-  <script src="js/i18n.js?v=13"></script>
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <script src="js/i18n.js?v=14"></script>
 </head>
 <body data-page="contact" data-nav-solid="true">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -68,6 +68,18 @@
           </fieldset>
           <div class="field field--full" id="agencyField" hidden><label for="j-agency" data-i18n="f.agencyName">Which agency?</label><input id="j-agency" name="agency"></div>
 
+          <!-- Photos: not in the owner's Google Form; added on request, 4 shots like the Greek agencies used as references -->
+          <fieldset class="field field--full choice photos">
+            <legend data-i18n="f.photos">Photos *</legend>
+            <p class="photos__hint" data-i18n="f.photosHint"></p>
+            <div class="photos__row photos__row--four">
+              <label class="photo-slot"><input type="file" name="photoFace" accept="image/*" required><span data-i18n="f.ph.face">Face</span></label>
+              <label class="photo-slot"><input type="file" name="photoProfile" accept="image/*" required><span data-i18n="f.ph.profile">Profile</span></label>
+              <label class="photo-slot"><input type="file" name="photoFull" accept="image/*" required><span data-i18n="f.ph.full">Full length</span></label>
+              <label class="photo-slot"><input type="file" name="photoSmile" accept="image/*" required><span data-i18n="f.ph.smile">Smiling</span></label>
+            </div>
+          </fieldset>
+
           <fieldset class="field field--full choice">
             <legend data-i18n="f.authorize">Do you authorise IMM to review the information you sent and contact you about this application? *</legend>
             <div class="choice__row "><label><input type="radio" name="authorize" value="yes" required><span data-i18n="f.yes">Yes</span></label><label><input type="radio" name="authorize" value="no"><span data-i18n="f.no">No</span></label></div>
@@ -81,7 +93,7 @@
   </main>
 
   <div id="siteFooter"></div>
-  <script src="js/data.js?v=13"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/data.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

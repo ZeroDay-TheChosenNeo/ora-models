@@ -772,3 +772,9 @@ body:has(.nav.is-hidden) .topbar { transform: translateY(-100%); }
   .nav__links { gap: 16px; font-size: 10.5px; letter-spacing: 0.12em; }
   .nav__cta { padding: 10px 14px; letter-spacing: 0.12em; }
 }
+
+/* v11 — four application photos */
+.photos__row--four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.photo-slot.has-file.no-preview::before { display: block; content: "\2713"; opacity: 1; }
+.photo-slot:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 700px) { .photos__row--four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }

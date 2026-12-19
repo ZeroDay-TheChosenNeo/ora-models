@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=13" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=14" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=13" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=14" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -347,11 +347,29 @@
     // Only the scouting application form exists — bookings are by phone.
     $$(".contact__form").forEach((form) => {
       // Photo slots: show a preview of the chosen picture inside its square
-      $$(".photo-slot input", form).forEach((inp) => inp.addEventListener("change", () => {
-        const slot = inp.closest(".photo-slot"), f = inp.files && inp.files[0];
+      const clearSlot = (slot) => {
         if (slot.dataset.url) URL.revokeObjectURL(slot.dataset.url);
-        if (f) { slot.dataset.url = URL.createObjectURL(f); slot.style.backgroundImage = `url("${slot.dataset.url}")`; slot.classList.add("has-file"); }
-        else { slot.style.backgroundImage = ""; slot.classList.remove("has-file"); }
+        delete slot.dataset.url;
+        slot.style.backgroundImage = "";
+        slot.classList.remove("has-file", "no-preview");
+      };
+      $$(".photo-slot input", form).forEach((inp) => inp.addEventListener("change", () => {
+        const slot = inp.closest(".photo-slot"), f = inp.files[0], status = $(".form__status", form);
+        clearSlot(slot);
+        if (!f) return;
+        // Some systems give HEIC photos an empty type, so the extension is accepted too
+        const isImage = f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name);
+        const bad = !isImage || f.size > 10 * 1024 * 1024;
+        slot.classList.toggle("has-error", bad);
+        status.textContent = bad ? t("f.ph.bad") : "";
+        if (bad) { inp.value = ""; return; }
+        const url = slot.dataset.url = URL.createObjectURL(f);
+        slot.style.backgroundImage = `url("${url}")`;
+        slot.classList.add("has-file");
+        // If the browser cannot preview the format (e.g. HEIC in Chrome), the slot shows a tick instead
+        const probe = new Image();
+        probe.onerror = () => { if (slot.dataset.url === url) slot.classList.add("no-preview"); };
+        probe.src = url;
       }));
       // Agency name only when "represented by an agency" = Yes
       const agencyField = $("#agencyField", form);
@@ -376,7 +394,7 @@
         console.info(`[ORA] ${form.id} submit (prototype, not sent):`, Object.fromEntries(new FormData(form)), "lang:", I.lang);
         status.textContent = t("f.ok");
         form.reset();
-        $$(".photo-slot", form).forEach((s) => { s.style.backgroundImage = ""; s.classList.remove("has-file"); });
+        $$(".photo-slot", form).forEach(clearSlot);
         if (agencyField) agencyField.hidden = true;
       });
     });
