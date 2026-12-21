@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=16" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=17" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=16" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=17" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -336,6 +336,54 @@
   }
 
   /* ================= FORMS (home: scouting application only) ================= */
+
+  // Photos are shrunk to max 1600px JPEG before sending, so 4 photos fit in one email.
+  // A format the browser cannot read (e.g. HEIC in Chrome) is sent as it is.
+  function shrink(file) {
+    return new Promise((res) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => res(b ? new File([b], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }) : file), "image/jpeg", 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+      img.src = url;
+    });
+  }
+
+  // Sends the application by email through formsubmit.co (no own server needed).
+  async function send(form, status, done) {
+    const to = D.brand && D.brand.applyEmail;
+    const btn = $('[type="submit"]', form);
+    const fd = new FormData();
+    for (const [k, v] of new FormData(form)) if (!(v instanceof File)) fd.append(k, v);
+    for (const inp of $$('input[type="file"]', form)) if (inp.files[0]) fd.append(inp.name, await shrink(inp.files[0]));
+    fd.append("language", I.lang);
+    fd.append("_subject", `IMM application — ${fd.get("name") || ""}`);
+    fd.append("_template", "table");
+    fd.append("_captcha", "false");
+    fd.append("_replyto", fd.get("email") || "");
+    status.textContent = t("f.sending");
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${to}`, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+      console.info("[ORA] application sent", j);
+      status.textContent = t("f.ok");
+      done();
+    } catch (err) {
+      console.error("[ORA] application NOT sent:", err);
+      status.textContent = t("f.failed");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
   function setupForms() {
     // Only the scouting application form exists — bookings are by phone.
     $$(".contact__form").forEach((form) => {
@@ -383,12 +431,11 @@
         });
         const status = $(".form__status", form);
         if (!ok) { status.textContent = msg; return; }
-        // TODO: connect to a real backend / form service before launch (photos need file upload).
-        console.info(`[ORA] ${form.id} submit (prototype, not sent):`, Object.fromEntries(new FormData(form)), "lang:", I.lang);
-        status.textContent = t("f.ok");
-        form.reset();
-        $$(".photo-slot", form).forEach(clearSlot);
-        if (agencyField) agencyField.hidden = true;
+        send(form, status, () => {
+          form.reset();
+          $$(".photo-slot", form).forEach(clearSlot);
+          if (agencyField) agencyField.hidden = true;
+        });
       });
     });
   }

@@ -27,6 +27,7 @@ window.ORA = {
     tagline: "Model & Talent Management",
     cities: "Athens — Thessaloniki — Corfu",
     email: "booking@imm-models.example",
+    applyEmail: "contact.immmodels@gmail.com", // applications from the form go here (via formsubmit.co)
     scouting: "scouting@imm-models.example",
     phone: "+30 210 000 0000",
     phoneHref: "+302100000000", // used in tel: links — digits only, with country code

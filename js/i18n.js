@@ -58,7 +58,9 @@
       "f.instagram": "Instagram username *", "f.photos": "Photos *",
       "f.sendJoin": "Send application",
       "f.error": "Please fill in the required fields (*) with valid details.",
-      "f.ok": "Thank you — your application has been received. (Prototype: not sent.)",
+      "f.ok": "Thank you — your application has been sent. If we would like to meet you, we will be in touch.",
+      "f.sending": "Sending…",
+      "f.failed": "Your application could not be sent. Please try again, or email us at contact.immmodels@gmail.com.",
 
       "roster.eyebrow": "IMM — Roster", "roster.all": "All", "roster.search": "Search by name…",
       "roster.searchLabel": "Search by name", "roster.cityLabel": "Filter by city",
@@ -129,7 +131,9 @@
       "f.instagram": "Όνομα χρήστη Instagram *", "f.photos": "Φωτογραφίες *",
       "f.sendJoin": "Αποστολή αίτησης",
       "f.error": "Συμπληρώστε τα υποχρεωτικά πεδία (*) με έγκυρα στοιχεία.",
-      "f.ok": "Ευχαριστούμε — η αίτησή σου καταχωρήθηκε. (Πρότυπο: δεν στάλθηκε.)",
+      "f.ok": "Ευχαριστούμε — η αίτησή σου στάλθηκε. Αν θέλουμε να σε γνωρίσουμε, θα επικοινωνήσουμε μαζί σου.",
+      "f.sending": "Αποστολή…",
+      "f.failed": "Η αίτηση δεν στάλθηκε. Δοκίμασε ξανά ή στείλε μας email στο contact.immmodels@gmail.com.",
 
       "roster.eyebrow": "IMM — Ρόστερ", "roster.all": "Όλες", "roster.search": "Αναζήτηση με όνομα…",
       "roster.searchLabel": "Αναζήτηση με όνομα", "roster.cityLabel": "Φίλτρο ανά πόλη",
