@@ -781,3 +781,14 @@ body:has(.nav.is-hidden) .topbar { transform: translateY(-100%); }
   .city-filter button { margin-right: 0; letter-spacing: 0.1em; white-space: nowrap; }
   .roster__count { display: none; }
 }
+
+/* ===== v15 — privacy page + consent box ===== */
+.legal { max-width: 760px; margin: 0 auto; padding: clamp(130px, 16vw, 190px) 24px 100px; color: var(--ink); }
+.legal__title { font-family: var(--serif, inherit); font-weight: 400; font-size: clamp(36px, 5vw, 54px); line-height: 1.1; margin: 0 0 8px; }
+.legal__date { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin: 0 0 40px; }
+.legal h2 { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin: 44px 0 12px; }
+.legal p, .legal li { font-size: 15px; line-height: 1.75; }
+.legal ul { padding-left: 20px; margin: 0 0 14px; }
+.legal li { margin-bottom: 8px; }
+.legal a, .consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.app-form .consent { margin-top: 8px; }

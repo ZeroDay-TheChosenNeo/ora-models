@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=17" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=18" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,18 +67,20 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=17" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=18" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
         <div><p class="footer__h">${esc(t("footer.studio"))}</p><p>${esc(t("brand.address"))}</p><p>${esc(D.brand.instagram)}</p></div>
-        <div><p class="footer__h">&nbsp;</p><p>© ${new Date().getFullYear()} Ionian Model Management.<br>${esc(t("footer.note"))}</p></div>
+        <div><p class="footer__h">&nbsp;</p><p>© ${new Date().getFullYear()} Ionian Model Management.<br>${esc(t("footer.note"))}</p><p><a href="privacy.html">${esc(t("footer.privacy"))}</a></p></div>
       </div>
     </footer>`;
   }
 
   // Static text marked with data-i18n in the page HTML
   I.apply();
+  // Pages written in both languages (privacy) show only the current one
+  $$("[data-only-lang]").forEach((el) => { el.hidden = el.dataset.onlyLang !== I.lang; });
   $$("[data-tel]").forEach((a) => { a.href = tel; a.textContent = D.brand.phone; });
   $$("[data-mail]").forEach((a) => { a.href = `mailto:${D.brand.email}`; a.textContent = D.brand.email; });
   if (page === "home") document.title = t("meta.home");
