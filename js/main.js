@@ -39,7 +39,7 @@
     header.outerHTML = `
     <div class="topbar"><a href="${tel}">${esc(t("contact.phoneLead"))} &nbsp;·&nbsp; ${esc(D.brand.phone)}</a></div>
     <header class="nav" id="nav">
-      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=19" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
+      <a href="index.html" class="logo" aria-label="IMM — Ionian Model Management"><img src="assets/brand/imm-mark-navy.png?v=20" alt="IMM" width="88" height="33"><small>Ionian Model Management</small></a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
         ${D.divisions.map((d) => `<a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a>`).join("")}
         <a href="contact.html#apply">${esc(t("nav.join"))}</a>
@@ -67,7 +67,7 @@
   if (footer) {
     footer.outerHTML = `
     <footer class="footer">
-      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=19" alt="IMM — Ionian Model Management" width="310" height="133"></div>
+      <div class="footer__big"><img src="assets/brand/imm-lockup-navy.png?v=20" alt="IMM — Ionian Model Management" width="310" height="133"></div>
       <div class="footer__cols">
         <div><p class="footer__h">${esc(t("footer.divisions"))}</p>${D.divisions.map((d) => `<p><a href="models.html?cat=${d.key}">${esc(divLabel(d.key))}</a></p>`).join("")}</div>
         <div><p class="footer__h">${esc(t("footer.booking"))}</p><p><a href="mailto:${esc(D.brand.email)}">${esc(D.brand.email)}</a></p><p><a href="${tel}">${esc(D.brand.phone)}</a></p></div>
@@ -357,6 +357,8 @@
     });
   }
 
+  const b64 = (file) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(file); });
+
   // Sends the application by email through formsubmit.co (no own server needed).
   async function send(form, status, done) {
     const to = D.brand && D.brand.applyEmail;
@@ -372,7 +374,19 @@
     status.textContent = t("f.sending");
     if (btn) btn.disabled = true;
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${D.brand.applyKey || to}`, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      let r;
+      if (D.brand.applyUrl) {
+        // Own Google Apps Script (apps-script/Code.gs) sends the email from the owner's Gmail.
+        // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+        const fields = {}, files = [];
+        for (const [k, v] of fd) {
+          if (v instanceof File) files.push({ name: `${k}-${v.name}`, type: v.type, data: await b64(v) });
+          else if (!k.startsWith("_")) fields[k] = v;
+        }
+        r = await fetch(D.brand.applyUrl, { method: "POST", body: JSON.stringify({ fields, files }), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+      } else {
+        r = await fetch(`https://formsubmit.co/ajax/${D.brand.applyKey || to}`, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      }
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
       console.info("[ORA] application sent", j);

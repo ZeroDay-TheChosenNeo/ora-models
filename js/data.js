@@ -28,6 +28,7 @@ window.ORA = {
     cities: "Athens — Thessaloniki — Corfu",
     email: "booking@imm-models.example",
     applyEmail: "contact.immmodels@gmail.com",
+    applyUrl: "https://script.google.com/macros/s/AKfycbxRaS0XbZigaW-qSAEQTVqZ2InKPeLJZCo8QqjchP_Q3mQfGfw1Az9hAGsfGxwo-B75/exec", // Google Apps Script web app URL (apps-script/Code.gs). Empty = use FormSubmit below.
     applyKey: "c6284839ef4e19b155ec82cce321dd12", // FormSubmit alias of applyEmail (hides the address) // applications from the form go here (via formsubmit.co)
     scouting: "scouting@imm-models.example",
     phone: "+30 210 000 0000",
